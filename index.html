@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arcana Lite Tarot — Daily & 3-Card Readings</title>
+  <meta name="description" content="Free lightweight tarot readings: daily one-card, past/present/future, love and career spreads. Entertainment only." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav><span class="logo">✦ Arcana Lite</span><a href="#cta">Get a reading</a></nav>
+    <section>
+      <p class="eyebrow">Static MVP • no login • no paid API</p>
+      <h1>Simple tarot guidance in under a minute</h1>
+      <p class="sub">Draw from the 22 Major Arcana cards and receive a locally generated reading for daily reflection, past/present/future, love, or career.</p>
+      <a class="button" href="#reader">Start reading</a>
+    </section>
+  </header>
+
+  <main>
+    <section id="reader" class="panel">
+      <div class="section-head">
+        <p class="eyebrow">Choose your spread</p>
+        <h2>Client-side tarot reader</h2>
+      </div>
+      <div class="spread-grid" role="radiogroup" aria-label="Tarot spread">
+        <button class="spread active" data-spread="daily">1-card daily</button>
+        <button class="spread" data-spread="three">3-card past / present / future</button>
+        <button class="spread" data-spread="love">Love reading</button>
+        <button class="spread" data-spread="career">Career reading</button>
+      </div>
+      <button id="drawBtn" class="button primary">Draw cards</button>
+      <div id="result" class="result" aria-live="polite">
+        <p class="empty">Pick a spread, then draw your cards.</p>
+      </div>
+    </section>
+
+    <section class="panel disclaimer">
+      <h2>Entertainment disclaimer</h2>
+      <p>These readings are for entertainment and self-reflection only. They are not financial, medical, legal, psychological, or professional advice. Make important decisions with qualified experts and your own judgment.</p>
+    </section>
+
+    <section id="cta" class="panel cta">
+      <h2>Want a personal reading or partnership?</h2>
+      <p>Email: <a href="mailto:trminhcuongvn@gmail.com">trminhcuongvn@gmail.com</a></p>
+    </section>
+
+    <section class="panel news">
+      <h2>Tarot insights & SEO news</h2>
+      <article><h3>Daily Tarot Meaning Guide</h3><p>Placeholder for search-friendly articles about card meanings and spreads.</p></article>
+      <article><h3>Love and Career Tarot Questions</h3><p>Placeholder for future content and newsletter capture.</p></article>
+    </section>
+  </main>
+
+  <footer>© 2026 Arcana Lite Tarot MVP</footer>
+  <script src="tarot-deck.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

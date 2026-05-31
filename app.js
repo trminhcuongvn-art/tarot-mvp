@@ -1,0 +1,11 @@
+(function(){
+  const spreads = { daily:['Daily message'], three:['Past','Present','Future'], love:['Heart energy','Connection','Next loving step'], career:['Current work energy','Opportunity','Practical next step'] };
+  const spreadIntros = { daily:'A one-card reflection for your day.', three:'A past/present/future snapshot for reflection.', love:'A gentle look at relationship energy and choices.', career:'A practical career-focused reflection.' };
+  let selectedSpread='daily'; const result=document.getElementById('result'); const drawBtn=document.getElementById('drawBtn');
+  function sampleCards(count){ const deck=[...window.TAROT_DECK], picked=[]; while(picked.length<count&&deck.length){ const i=Math.floor(Math.random()*deck.length); const card=deck.splice(i,1)[0]; picked.push({...card,reversed:Math.random()<0.28}); } return picked; }
+  function buildAdvice(position,card,meaning){ return `${position}: ${card.name} invites you to notice ${meaning}. Treat this as a prompt for reflection, then choose one grounded action today.`; }
+  function cardText(card,position){ const meaning=card.reversed?card.reversed:card.upright; const orientation=card.reversed?'Reversed':'Upright'; return `<article class="card"><div class="glyph">${card.glyph}</div><p class="position">${position}</p><h3>${card.name} <small>(${orientation})</small></h3><p class="meaning">${meaning}</p><p>${buildAdvice(position,card,meaning)}</p></article>`; }
+  function draw(){ const positions=spreads[selectedSpread]; const cards=sampleCards(positions.length); result.innerHTML=`<h3>${spreadIntros[selectedSpread]}</h3><div class="cards">${cards.map((c,i)=>cardText(c,positions[i])).join('')}</div>`; window.lastTarotDraw=cards.map((c,i)=>({position:positions[i],name:c.name,orientation:c.reversed?'reversed':'upright'})); return window.lastTarotDraw; }
+  document.querySelectorAll('.spread').forEach(btn=>btn.addEventListener('click',()=>{ document.querySelectorAll('.spread').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); selectedSpread=btn.dataset.spread; }));
+  drawBtn.addEventListener('click',draw); window.tarotMvp={draw,sampleCards,spreads,setSpread:(s)=>{if(spreads[s]) selectedSpread=s;}};
+})();
